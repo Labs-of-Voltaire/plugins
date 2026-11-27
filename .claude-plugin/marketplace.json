@@ -1,0 +1,14 @@
+{
+  "name": "voltaire-labs-plugins",
+  "description": "Product plugins published by Voltaire Labs.",
+  "owner": {
+    "name": "Voltaire Labs"
+  },
+  "plugins": [
+    {
+      "name": "oxbridge-tutors",
+      "source": "./plugins/oxbridge-tutors",
+      "description": "Find tutors or prepare your private tutor page on Oxbridge Tutors."
+    }
+  ]
+}

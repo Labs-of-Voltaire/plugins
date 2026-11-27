@@ -1,0 +1,11 @@
+{
+  "name": "oxbridge-tutors",
+  "displayName": "Oxbridge Tutors",
+  "version": "1.1.1",
+  "description": "Find tutors from current public Oxford and Cambridge profiles without an Oxbridge account. Tutors can connect to save private page changes and review publication on the website.",
+  "author": {
+    "name": "Voltaire Labs",
+    "url": "https://voltairelabs.co.uk"
+  },
+  "homepage": "https://www.oxbridge-tutors.com/assistants"
+}

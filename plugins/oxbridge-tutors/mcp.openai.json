@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "oxbridge-tutors": {
+      "type": "streamable-http",
+      "url": "https://www.oxbridge-tutors.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "client": {
+              "mode": "cimd"
+            },
+            "authorizationServerBase": "https://www.oxbridge-tutors.com/oauth",
+            "resource": "https://www.oxbridge-tutors.com/mcp",
+            "baseScopes": [
+              "account:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

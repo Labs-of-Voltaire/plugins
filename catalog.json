@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "publisher": {
+    "name": "Voltaire Labs",
+    "url": "https://voltairelabs.co.uk"
+  },
+  "products": [
+    {
+      "slug": "oxbridge-tutors",
+      "displayName": "Oxbridge Tutors",
+      "version": "1.1.1",
+      "directory": "plugins/oxbridge-tutors",
+      "origin": "https://www.oxbridge-tutors.com",
+      "mcpPath": "/mcp",
+      "oauthPath": "/oauth",
+      "baseScopes": ["account:read"],
+      "files": [
+        "plugin.json",
+        "mcp.json",
+        "README.md",
+        "assets/icon.png",
+        "assets/brand-mark.svg",
+        "skills/start/SKILL.md",
+        "skills/find-tutors/SKILL.md"
+      ],
+      "openaiMcp": "mcp.openai.json"
+    }
+  ]
+}

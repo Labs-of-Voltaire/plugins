@@ -1,0 +1,20 @@
+{
+  "name": "voltaire-labs-plugins",
+  "interface": {
+    "displayName": "Voltaire Labs"
+  },
+  "plugins": [
+    {
+      "name": "oxbridge-tutors",
+      "source": {
+        "source": "local",
+        "path": "./plugins/oxbridge-tutors"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

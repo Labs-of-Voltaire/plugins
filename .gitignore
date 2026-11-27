@@ -1,0 +1,9 @@
+node_modules/
+artifacts/
+.DS_Store
+.env
+.env.*
+private/
+*.zip
+*.log
+.sync-*/
