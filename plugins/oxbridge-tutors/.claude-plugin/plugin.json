@@ -1,8 +1,8 @@
 {
   "name": "oxbridge-tutors",
   "displayName": "Oxbridge Tutors",
-  "version": "1.1.2",
-  "description": "Find tutors from current public Oxford and Cambridge profiles without an Oxbridge account. Tutors can connect to save private page changes and review publication on the website.",
+  "version": "1.2.0",
+  "description": "Find current public Oxford and Cambridge tutors. Connect your own account for messages, a shortlist, tutoring requests and private tutor-page editing. Reviewed changes use supported app confirmations or secure website flows; use the website for file uploads in Claude.",
   "author": {
     "name": "Voltaire Labs",
     "url": "https://voltairelabs.co.uk"

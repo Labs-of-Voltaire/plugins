@@ -28,7 +28,7 @@ test('sync imports only the declared public export and preserves private applica
   await writeFile(join(f.source,'customers.csv'),'name,email\nSample,private@example.invalid\n');
   await mkdir(join(f.source,'private'));await writeFile(join(f.source,'private/reviewer.json'),'DO NOT EXPORT');
   const result=await syncProduct({slug:'oxbridge-tutors',source:f.source,root:f.root});
-  assert.equal(result.version,'1.1.2');assert.equal(result.files.length,10);
+  assert.equal(result.version,'1.2.0');assert.equal(result.files.length,10);
   assert.equal(result.publication,'not performed');
   for(const file of ['.env','customers.csv','private'])assert.ok(!(await readdir(f.product)).includes(file));
   const plugin=JSON.parse(await readFile(join(f.product,'plugin.json'),'utf8'));

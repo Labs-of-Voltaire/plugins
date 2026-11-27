@@ -8,7 +8,7 @@
     {
       "slug": "oxbridge-tutors",
       "displayName": "Oxbridge Tutors",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "directory": "plugins/oxbridge-tutors",
       "origin": "https://www.oxbridge-tutors.com",
       "mcpPath": "/mcp",

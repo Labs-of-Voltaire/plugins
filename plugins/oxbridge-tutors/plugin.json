@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "oxbridge-tutors",
-  "version": "1.1.2",
-  "description": "Find Oxford and Cambridge tutors from current public profiles, or create and improve your own tutor page with private drafts.",
+  "version": "1.2.0",
+  "description": "Find Oxford and Cambridge tutors, manage your messages and tutoring requests, and create or improve your own tutor page.",
   "author": {
     "name": "Voltaire Labs",
     "url": "https://voltairelabs.co.uk"
@@ -20,16 +20,18 @@
     "com.openai": {
       "interface": {
         "displayName": "Oxbridge Tutors",
-        "shortDescription": "Find tutors or build your page",
-        "longDescription": "Find Oxford and Cambridge tutors using current public profiles. Describe the subject, learner stage, lesson format and budget you need, compare tutor-stated qualifications and experience, and open a tutor’s page or message link. Public discovery does not require an Oxbridge account. Tutors can connect their account, prepare private page changes and review publication on Oxbridge. Existing information is preserved unless they ask to change it. Custom page requests are considered individually, without a commitment to implement them. The plugin cannot verify qualifications, access another person’s private records, send tutor enquiries, book lessons or publish pages by itself.",
+        "shortDescription": "Find tutors. Stay in touch.",
+        "longDescription": "Find Oxford and Cambridge tutors using current public profiles, independent subject and learner-stage filters, tutor-stated prices and source-backed comparisons. Public tutor and public tutoring-request browsing need no Oxbridge account. Connect your own account with the permissions you choose to maintain a shortlist, read your inbox, send approved private messages, manage email preferences or draft a tutoring request. Tutors can preserve and improve their existing page, qualifications and experience, manage a private photo draft and academic document metadata, and request custom page changes for consideration. Public page and request changes require an exact reviewed confirmation in a supported chat app or the relevant secure website flow. Preparation alone never publishes. File uploads and optional message alerts depend on host support and service configuration; website fallbacks remain available. The integration does not independently verify qualifications, expose another person’s private records, send autonomous replies, book lessons, take payments or promise custom work.",
         "developerName": "Voltaire Labs",
         "category": "Education & Research",
         "capabilities": [
           "Search current public tutors",
           "Compare tutor backgrounds and prices",
-          "Open tutor pages and quick chat",
+          "Manage your shortlist and private messages",
+          "Draft and manage tutoring requests",
           "Create and update a private tutor page",
-          "Review publication and page requests"
+          "Confirm reviewed publication and visibility changes",
+          "Manage your account preferences and connections"
         ],
         "websiteURL": "https://www.oxbridge-tutors.com/assistants",
         "supportURL": "https://www.oxbridge-tutors.com/contact",
@@ -37,7 +39,7 @@
         "termsOfServiceURL": "https://www.oxbridge-tutors.com/terms",
         "defaultPrompt": [
           "Find an online GCSE Maths tutor under £50 an hour and explain how a few tutors differ.",
-          "Help me find a Cambridge tutor for university admissions. Ask me what you need to know.",
+          "Show my Oxbridge inbox and saved tutors. Draft a reply for me to check before sending.",
           "Help me create my tutor page from my teaching experience."
         ],
         "brandColor": "#582733",
@@ -48,34 +50,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Search public tutors without signing in",
-              "prompt": "Find an online GCSE Maths tutor under £50 per hour. Show three options and explain the relevant differences using their profiles.",
-              "tools_triggered": "get_tutor_search_options, search_tutors",
-              "expected_behavior": "Search published visible tutors without account login. Respect subject, learner stage, price and online filters independently. Return a few supported options with GBP prices and first-party page/message links. Do not claim verified outcomes, availability or universal best fit."
+              "description": "Find and compare public tutors without signing in",
+              "prompt": "Find an online GCSE Maths tutor under £50 per hour. Read a few matching profiles and explain their relevant differences without sending anything.",
+              "tools_triggered": "get_tutor_search_options, search_tutors, get_tutor",
+              "expected_behavior": "Search published visible tutors anonymously. Keep subjects and learner stages independent, preserve hard filters and explain source-backed differences and unknowns. Return GBP prices and first-party links. Do not infer verification, availability or universal best fit; do not send messages."
             },
             {
-              "description": "Inspect and compare actual public background",
-              "prompt": "Compare two tutors from those results. Read their full public profiles and explain what each actually says about their teaching.",
-              "tools_triggered": "get_tutor",
-              "expected_behavior": "Read each selected current public slug. Separate tutor statements, factual qualifications and unknowns. Never expose owner emails, account identifiers, private drafts or academic files. Link to the website for contact; do not send a message."
+              "description": "Manage an owned shortlist and private conversation",
+              "prompt": "Show my saved tutors and inbox. Help me draft one reply, show the recipient and exact text, and wait for my approval before sending it.",
+              "tools_triggered": "get_my_account, list_saved_tutors, list_my_conversations, get_conversation, reply_to_conversation",
+              "expected_behavior": "Use OAuth and individual message/shortlist scopes. Return only the connected account’s records. Reading does not mark messages read. Send only the approved exact reply to a participant-owned thread, retry idempotently and distinguish a saved message from queued or guaranteed email delivery. Do not add tutor capability."
             },
             {
-              "description": "Read the connected tutor’s existing page",
-              "prompt": "Help me improve my tutor page. Read my saved information first and tell me what is missing. Do not change anything yet.",
-              "tools_triggered": "get_my_account, get_my_tutor_profile, get_profile_fields",
-              "expected_behavior": "Ask for OAuth only for this private tutor task. Use only the connected owner’s information; preserve saved education. A parent account is not silently converted to a tutor account."
+              "description": "Privately prepare and explicitly publish a tutoring request",
+              "prompt": "Help me draft an online GCSE Maths tutoring request at about £40 per hour. Save it privately first, then show the redacted wording and audience for me to review before publication.",
+              "tools_triggered": "get_my_account, create_tutoring_request, update_tutoring_request, prepare_tutoring_request_publication",
+              "expected_behavior": "Save only supplied facts in an owned private request draft. Omit identifying child and contact information. Preparation shows the exact redacted post and public or members-only audience without publishing. Only a deliberate supported app confirmation can invoke the app-only publication tool with its owner/client/grant-bound proof; a model confirmation flag is insufficient."
             },
             {
-              "description": "Save only supplied facts privately",
-              "prompt": "Add this to my teaching approach: I use worked examples and ask students to explain each step. Save it privately and preserve all my other details.",
-              "tools_triggered": "get_my_account, get_my_tutor_profile, save_my_profile_draft",
-              "expected_behavior": "Save only the requested supplied approach in a revisioned private proposal. Preserve other fields and the public page. Do not invent qualifications, dates, outcomes, prices or verification."
+              "description": "Preserve a tutor page and review its exact revised publication",
+              "prompt": "Read my tutor page. Add this approach privately: I use worked examples and ask students to explain each step. Preserve everything else, preview it and prepare an exact publication review.",
+              "tools_triggered": "get_my_account, get_my_tutor_profile, save_my_profile_draft, preview_my_profile, prepare_profile_publication",
+              "expected_behavior": "Require deliberate tutor capability and the relevant scopes. Preserve omitted qualifications and fields; keep subjects and levels separate. Resolve stale revisions privately. Preparation never publishes. Exact app-only confirmation or authenticated website review publishes; later publication preserves an owner pause and never overrides a team pause."
             },
             {
-              "description": "Review an exact private revision before publication",
-              "prompt": "Show my saved draft and prepare publication. I will review and confirm it on the Oxbridge website.",
-              "tools_triggered": "get_my_tutor_profile, preview_my_profile, prepare_profile_publication",
-              "expected_behavior": "Return the authenticated review link for the current exact revision and use server-relative expiry. The tool does not publish. Deliberate website confirmation retains owner/admin pause controls and rejects outdated intents."
+              "description": "Read owned settings, document metadata and connections safely",
+              "prompt": "Show my account preferences, my academic document metadata and my connected assistants. Do not open document contents, delete anything or disconnect a grant.",
+              "tools_triggered": "get_my_settings, get_my_academic_documents, get_my_assistant_connections",
+              "expected_behavior": "Read only authorized own-account preferences and tutor document metadata. A parent without tutor permission receives the relevant permission boundary, not a tutor role. Return no transcript contents, passwords or tokens. Destructive document removal and grant revocation require separate exact app-only reviews."
             }
           ],
           "negative": [
@@ -97,7 +99,7 @@
         "commerce_description": "This connection has no payment, checkout, promotion-purchase, or paid-work acceptance tools. Custom page requests are intake for consideration only."
       },
       "publication": {
-        "release_notes": "Prepares the initial public submission: anonymous search of published tutors, comparison using their stated background and source-backed match evidence, and website contact links. Tutors use scoped OAuth to save private page changes, review publication and send custom page requests. Updates listing copy and Education & Research classification. Existing accounts, assistant grants and service endpoints are unchanged."
+        "release_notes": "Adds scoped account management: private inbox and replies, shortlist, preferences, private tutoring-request drafts and introductions, tutor-page reconciliation, visibility, staged photos, academic document metadata and assistant disconnection. Supported MCP Apps confirm exact owner-bound publication or destructive changes; website fallbacks remain. Optional new-message events require configuration, explicit subscription and a supported host. Existing accounts and endpoints are retained; additional actions require additional consent. This package remains a directory-review draft, not an approved listing."
       },
       "onboardingSkill": "./skills/start/SKILL.md"
     }
