@@ -23,7 +23,7 @@ claude plugin install oxbridge-tutors@voltaire-labs-plugins
 codex plugin marketplace add Labs-of-Voltaire/plugins
 ```
 
-Client and workspace capabilities vary. A Git marketplace is distinct from a public ChatGPT or Claude directory listing. The platform listings are not yet published; see [publishing status](publishing/oxbridge-tutors.json). Publisher identity verification, the intended Claude publishing organisation, review materials and platform review must be completed before those listings can go live.
+Client and workspace capabilities vary. A Git marketplace is distinct from a public ChatGPT or Claude directory listing. The platform listings are not yet published; see [publishing status](publishing/oxbridge-tutors.json). OpenAI individual verification is approved and the product project exists; a 1.1.1 draft was uploaded but has not been submitted for review. Final verified-publisher selection, current scans, reviewer access, the walkthrough and policy attestations remain, alongside the intended Claude publishing organisation and its review steps. No verified business identity is claimed.
 
 ## Release tooling
 

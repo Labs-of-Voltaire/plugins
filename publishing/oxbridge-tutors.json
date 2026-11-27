@@ -2,14 +2,19 @@
   "schemaVersion": 1,
   "product": "oxbridge-tutors",
   "publisher": "Voltaire Labs",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "setupUrl": "https://www.oxbridge-tutors.com/assistants",
   "openai": {
-    "status": "not-submitted",
+    "status": "draft",
     "intendedOrganisation": "Voltaire Labs",
     "intendedProject": "Oxbridge Tutors",
+    "individualVerification": "approved",
+    "businessVerification": "not-completed",
+    "verifiedPublisherSelection": "pending",
+    "projectSetup": "created",
+    "previousDraft": {"version": "1.1.1", "status": "uploaded-not-submitted"},
     "publicInstallUrl": null,
-    "remaining": ["publisher-identity-verification", "product-project-setup", "domain-and-tool-scan", "private-reviewer-access-delivery", "walkthrough", "submission-and-review"]
+    "remaining": ["verified-publisher-selection", "domain-and-tool-scan", "skill-scans", "private-reviewer-access-delivery", "walkthrough", "terms-and-policy-attestations", "submission-and-review"]
   },
   "claude": {
     "status": "not-submitted",

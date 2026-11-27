@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "oxbridge-tutors",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Find Oxford and Cambridge tutors from current public profiles, or create and improve your own tutor page with private drafts.",
   "author": {
     "name": "Voltaire Labs",
@@ -21,9 +21,9 @@
       "interface": {
         "displayName": "Oxbridge Tutors",
         "shortDescription": "Find tutors or build your page",
-        "longDescription": "Parents and learners can describe the subject, stage, budget and lesson format they need. Search current published tutor profiles, compare a few relevant options using their own stated experience and qualifications, and open a tutor page or message link on Oxbridge Tutors. Public search needs no Oxbridge account. Sign in on the website to send a message; this plugin does not send enquiries or book lessons. Tutors can connect their own account, describe their teaching and save a private page draft. Review and confirm publication on Oxbridge Tutors. Existing qualifications and omitted details are preserved; photos and private academic documents are uploaded on the website. Custom page requests are considered individually without a charge or promise of fulfilment. The plugin cannot verify academic claims, read another person’s private records, publish by itself, purchase promotions or process payments.",
+        "longDescription": "Find Oxford and Cambridge tutors using current public profiles. Describe the subject, learner stage, lesson format and budget you need, compare tutor-stated qualifications and experience, and open a tutor’s page or message link. Public discovery does not require an Oxbridge account. Tutors can connect their account, prepare private page changes and review publication on Oxbridge. Existing information is preserved unless they ask to change it. Custom page requests are considered individually, without a commitment to implement them. The plugin cannot verify qualifications, access another person’s private records, send tutor enquiries, book lessons or publish pages by itself.",
         "developerName": "Voltaire Labs",
-        "category": "Productivity",
+        "category": "Education & Research",
         "capabilities": [
           "Search current public tutors",
           "Compare tutor backgrounds and prices",
@@ -97,7 +97,7 @@
         "commerce_description": "This connection has no payment, checkout, promotion-purchase, or paid-work acceptance tools. Custom page requests are intake for consideration only."
       },
       "publication": {
-        "release_notes": "Updates publisher metadata to Voltaire Labs. Oxbridge Tutors branding, service domains, authentication and existing account connections are preserved."
+        "release_notes": "Prepares the initial public submission: anonymous search of published tutors, comparison using their stated background and source-backed match evidence, and website contact links. Tutors use scoped OAuth to save private page changes, review publication and send custom page requests. Updates listing copy and Education & Research classification. Existing accounts, assistant grants and service endpoints are unchanged."
       },
       "onboardingSkill": "./skills/start/SKILL.md"
     }

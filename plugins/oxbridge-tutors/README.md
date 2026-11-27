@@ -2,7 +2,7 @@
 
 Find a tutor from current public Oxford and Cambridge profiles, or create and improve your own tutor page. The hosted service uses the same directory and account as [Oxbridge Tutors](https://www.oxbridge-tutors.com).
 
-[Voltaire Labs](https://voltairelabs.co.uk) operates Oxbridge Tutors and is the intended publisher of this integration. Oxbridge Tutors retains its own product name, logo, website and account experience. Publisher identity verification and public directory approval are pending; this package does not claim a verified badge or a public listing.
+[Voltaire Labs](https://voltairelabs.co.uk) operates Oxbridge Tutors and is the intended publisher of this integration. Oxbridge Tutors retains its own product name, logo, website and account experience. The directory publisher depends on the verified identity selected during review; this package does not claim verified business status or a public listing. Public directory approval remains pending.
 
 Start at [Use ChatGPT or Claude](https://www.oxbridge-tutors.com/assistants), then choose **Find a tutor** or **Create your tutor page**. No browser extension, local server or API key is needed.
 
@@ -58,6 +58,6 @@ Private tools act only on the connected account and require their individual sco
 
 The package contains no credentials, fixed bearer headers, execution hooks or local application references. OpenAI’s documented mixed-auth variant is staged as `mcp.json` for its review package. Claude can review the standalone remote connector without making the website source public. Directory submission, platform approval and publication are separate steps; these files do not claim approval or assign a public listing URL.
 
-Package 1.1.1 updates publisher attribution only. It does not migrate accounts, replace existing assistant grants or change the Oxbridge OAuth issuer or MCP resource.
+Package 1.1.2 prepares the initial public submission for tutor discovery and private tutor-page setup, with revised listing copy and the Education & Research category. It does not migrate accounts, replace existing assistant grants or change the Oxbridge OAuth issuer, MCP resource or authorization scopes.
 
 Oxbridge Tutors is independent of the Universities of Oxford and Cambridge.
