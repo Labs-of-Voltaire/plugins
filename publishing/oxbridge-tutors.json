@@ -13,8 +13,14 @@
     "verifiedPublisherSelection": "pending",
     "projectSetup": "created",
     "previousDraft": {"version": "1.1.2", "status": "uploaded-not-submitted"},
+    "currentDraft": {"version": "1.2.0", "status": "uploaded-not-submitted"},
+    "domainVerification": "verified",
+    "mcpScan": "passed-no-findings",
+    "metadataScan": "passed-no-findings",
+    "skillScans": "passed",
+    "reviewerAccess": "delivered-privately",
     "publicInstallUrl": null,
-    "remaining": ["verified-publisher-selection", "domain-and-tool-scan", "skill-scans", "private-reviewer-access-delivery", "walkthrough", "terms-and-policy-attestations", "submission-and-review"]
+    "remaining": ["verified-publisher-selection", "walkthrough", "terms-and-policy-attestations", "submission-and-review"]
   },
   "claude": {
     "status": "not-submitted",
