@@ -4,13 +4,13 @@ Plugins for individual Voltaire Labs products. Each product keeps its own name, 
 
 | Product | What it does | Setup |
 | --- | --- | --- |
-| **Oxbridge Tutors** | Find published tutors, or prepare and review your own tutor page. | [Choose ChatGPT, Claude or the website](https://www.oxbridge-tutors.com/assistants) |
+| **Oxbridge Tutors · 1.3.0** | Browse visual tutor profiles, keep a shortlist, manage messages and requests, or prepare your own tutor page. | [Choose ChatGPT, Claude or the website](https://www.oxbridge-tutors.com/assistants) |
 
 The publisher is **Voltaire Labs**. The product is **Oxbridge Tutors**. Customer-facing pages, sign-in and support stay on the product's own domain.
 
 ## Installation
 
-Most parents and tutors should start with the product's setup page above. The hosted connection requires no local server or API key. Tutor search works without an Oxbridge account; private tutor editing requires a personal connection and website review before publication.
+Most parents and tutors should start with the product's setup page above. The hosted connection requires no local server or API key. Tutor search works without an Oxbridge account. Supported hosts display visual cards, fuller profiles and saved tutors; fullscreen follows host capability. Private tutor editing requires a personal connection and an exact review before publication, completed in a supported app or the secure website flow. Opening a profile or preview does not contact anyone.
 
 This repository is also a Git marketplace for supported developer clients:
 
@@ -23,7 +23,7 @@ claude plugin install oxbridge-tutors@voltaire-labs-plugins
 codex plugin marketplace add Labs-of-Voltaire/plugins
 ```
 
-Client and workspace capabilities vary. A Git marketplace is distinct from a public ChatGPT or Claude directory listing. The platform listings are not yet published; see [publishing status](publishing/oxbridge-tutors.json). OpenAI individual verification is approved and the product project exists; a 1.1.1 draft was uploaded but has not been submitted for review. Final verified-publisher selection, current scans, reviewer access, the walkthrough and policy attestations remain, alongside the intended Claude publishing organisation and its review steps. No verified business identity is claimed.
+Client and workspace capabilities vary. A Git marketplace is distinct from a public ChatGPT or Claude directory listing. The platform listings are not yet published; see [publishing status](publishing/oxbridge-tutors.json). OpenAI individual verification is approved and the product project exists. The uploaded **1.2.0** portal draft remains not submitted; its recorded domain/tool/metadata/skill checks and privately delivered reviewer access are historical evidence for that draft. The **1.3.0** archives are prepared and locally validated, but have not been uploaded or scanned in the portal. No fresh portal scan, review submission or directory approval is claimed. Final verified-publisher selection, the current package upload and checks, reviewer-access confirmation, walkthrough and policy attestations remain, alongside the intended Claude publishing organisation and its review steps. No verified business identity is claimed.
 
 ## Release tooling
 

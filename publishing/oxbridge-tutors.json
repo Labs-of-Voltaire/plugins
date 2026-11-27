@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "oxbridge-tutors",
   "publisher": "Voltaire Labs",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "setupUrl": "https://www.oxbridge-tutors.com/assistants",
   "openai": {
     "status": "draft",
@@ -12,20 +12,49 @@
     "businessVerification": "not-completed",
     "verifiedPublisherSelection": "pending",
     "projectSetup": "created",
-    "previousDraft": {"version": "1.1.2", "status": "uploaded-not-submitted"},
-    "currentDraft": {"version": "1.2.0", "status": "uploaded-not-submitted"},
+    "previousDraft": {
+      "version": "1.1.2",
+      "status": "uploaded-not-submitted"
+    },
+    "currentDraft": {
+      "version": "1.2.0",
+      "status": "uploaded-not-submitted"
+    },
     "domainVerification": "verified",
     "mcpScan": "passed-no-findings",
     "metadataScan": "passed-no-findings",
     "skillScans": "passed",
     "reviewerAccess": "delivered-privately",
     "publicInstallUrl": null,
-    "remaining": ["verified-publisher-selection", "walkthrough", "terms-and-policy-attestations", "submission-and-review"]
+    "remaining": [
+      "verified-publisher-selection",
+      "upload-1.3.0-package",
+      "current-1.3.0-scans",
+      "confirm-reviewer-access-for-1.3.0",
+      "walkthrough",
+      "terms-and-policy-attestations",
+      "submission-and-review"
+    ],
+    "preparedPackage": {
+      "version": "1.3.0",
+      "status": "prepared-not-uploaded",
+      "localValidation": "passed",
+      "portalValidation": "not-performed"
+    },
+    "scanVersion": "1.2.0",
+    "scanStatusNote": "Recorded checks apply to the uploaded 1.2.0 draft. The prepared 1.3.0 package has not been uploaded or freshly scanned.",
+    "reviewerAccessVersion": "1.2.0"
   },
   "claude": {
     "status": "not-submitted",
     "intendedOrganisation": "Voltaire Labs",
     "publicInstallUrl": null,
-    "remaining": ["company-controlled-paid-publishing-organisation", "bundle-distribution-licence-selection", "review-materials", "connector-and-optional-bundle-submission", "platform-review"]
+    "remaining": [
+      "company-controlled-paid-publishing-organisation",
+      "bundle-distribution-licence-selection",
+      "review-materials",
+      "connector-and-optional-bundle-submission",
+      "platform-review"
+    ]
   }
 }

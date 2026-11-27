@@ -1,8 +1,8 @@
 {
   "name": "oxbridge-tutors",
   "displayName": "Oxbridge Tutors",
-  "version": "1.2.0",
-  "description": "Find current public Oxford and Cambridge tutors. Connect your own account for messages, a shortlist, tutoring requests and private tutor-page editing. Reviewed changes use supported app confirmations or secure website flows; use the website for file uploads in Claude.",
+  "version": "1.3.0",
+  "description": "Browse current public Oxford and Cambridge tutors and fuller profiles with visual cards in supported hosts. Connect your own account for saved tutor cards, messages, requests and private tutor-page previews. Exact reviewed changes use app confirmations or secure website flows; use the website for file uploads in Claude.",
   "author": {
     "name": "Voltaire Labs",
     "url": "https://voltairelabs.co.uk"

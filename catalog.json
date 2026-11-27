@@ -8,12 +8,14 @@
     {
       "slug": "oxbridge-tutors",
       "displayName": "Oxbridge Tutors",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "directory": "plugins/oxbridge-tutors",
       "origin": "https://www.oxbridge-tutors.com",
       "mcpPath": "/mcp",
       "oauthPath": "/oauth",
-      "baseScopes": ["account:read"],
+      "baseScopes": [
+        "account:read"
+      ],
       "files": [
         "plugin.json",
         "mcp.json",

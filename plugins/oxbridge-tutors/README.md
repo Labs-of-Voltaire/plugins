@@ -2,7 +2,7 @@
 
 Find a tutor, keep a shortlist, manage your conversations and requests, or create and maintain your own tutor page. The hosted integration uses the same directory and account as [Oxbridge Tutors](https://www.oxbridge-tutors.com).
 
-[Voltaire Labs](https://voltairelabs.co.uk) operates Oxbridge Tutors and is the intended publisher. The product keeps its own name, logo, website and account experience. Directory status remains **draft**: this package does not claim review approval, verified business status or a public installation URL. Package 1.2.0 describes the implemented account-management release; a source build is not proof of production rollout or host verification.
+[Voltaire Labs](https://voltairelabs.co.uk) operates Oxbridge Tutors and is the intended publisher. The product keeps its own name, logo, website and account experience. Directory status remains **draft**: this package does not claim review approval, verified business status or a public installation URL. Package 1.3.0 adds visual tutor browsing and private previews to the existing account-management release; a source build is not proof of production rollout or host verification.
 
 Start at [Use ChatGPT or Claude](https://www.oxbridge-tutors.com/assistants). No browser extension, local server or API key is needed. Public browsing works without an Oxbridge account; personal account actions require a connection and the relevant permissions.
 
@@ -12,9 +12,15 @@ Try: “Find an online GCSE Maths tutor under £50 an hour. Show me a few option
 
 The assistant searches current public profiles using independent subject, learner-stage, price and lesson-format filters. It can inspect selected profiles before comparing their stated qualifications, experience and practical fit. Prices are in GBP per hour. Availability is not independently checked, a qualification is not a teaching guarantee, and paid placement does not determine organic suitability order.
 
+In a supported chat app, search opens visual tutor cards with portraits, subject icons, prices and university/college imagery. Choose a tutor to read a fuller profile, including complete published paragraphs, multiple qualifications, experience, achievements and a connected timeline. An inferred sequence stays explicitly labelled; a college’s background is context, not evidence of its tutor’s specialism. The interface follows the host’s light or dark theme. Fullscreen depends on the host’s advertised support; the first-party profile remains available when a visual view or display mode is unavailable.
+
+The assistant receives concise search facts while the visual component receives the richer public presentation. Missing text in a model excerpt does not mean the fuller profile lacks it. Reading and changing display mode send no introduction. Saving is a separate account action; the message composer sends only after its selected recipient and exact text are approved.
+
 An ordinary description of the help needed is enough. Do not share a child’s full name, school, exact address, diagnosis or records. The tools send selected criteria or approved text to Oxbridge, not the entire conversation or voice recording. Your assistant provider also processes the conversation under its own terms and settings.
 
 Connect as a parent when you want to save tutors, read your inbox or contact someone. The assistant can draft one introduction or reply, show its recipient and exact text, then send after your approval. A message is real once saved; it cannot be unsent. Retries of the identical action use the same request key to avoid duplicate sends. Reading a thread does not mark it read; marking read is a separate action.
+
+Saved tutors use the same visual cards for currently available listings. An unavailable tutor stays in the shortlist without revealing their hidden name, biography or photograph. Opening the shortlist does not remove entries or contact anyone. There is no automatic message, signup outreach or background reply.
 
 Email notifications follow the recipient’s full/private/off preference, per-thread mute, suppression and shared sending budget. A queued notification is not guaranteed inbox delivery. An unclaimed tutor must claim the profile before reading its queued conversation on Oxbridge. Existing claimed conversations can continue when a tutor pauses their public listing. Public search tools themselves never send messages.
 
@@ -38,6 +44,8 @@ Review the actual revision before publishing. Supported MCP Apps provide an owne
 
 You can manage your listing and booking visibility, privately stage a gallery, read owned academic document metadata and review destructive document removal. Uploading a transcript, staff document review and verification of a public qualification are separate states. Academic document contents are not returned by the metadata tools.
 
+Your owned tutor-page read and preview use the visual profile interface with an explicit private-preview label, saved/proposal source and revision. Reduced own-photo thumbnails are sent only in component-only tool metadata, outside model-visible results. Original unpublished photo URLs are not made public. Ownership, current profile/proposal revisions and photo membership are checked independently; unavailable or invalid media has a safe fallback. An identity change cannot inherit the published page’s academic-review badge. This preview never publishes, changes visibility or enables contact actions.
+
 User-selected file intake is available only in supported hosts and configurations. ChatGPT’s documented file handoff can stage a photograph or upload a private academic file within limits. **Use the secure website upload library in Claude**; this release does not claim a native Claude file-upload adapter. Keep academic documents private and inspect staged photographs in the full private preview before publication. No tool fetches an arbitrary URL supplied in profile text.
 
 Custom page requests go to the Oxbridge team for consideration: “Something you'd like to add or change? Tell us what you have in mind. We'll consider every request and get back to you with what we can do.” Check the brief or reply before sending. These team conversations are separate from parent–tutor messages. Submission does not create a charge, accepted work or a promise of implementation.
@@ -58,7 +66,7 @@ https://www.oxbridge-tutors.com/mcp
 
 Use the role-specific [setup instructions](https://www.oxbridge-tutors.com/assistants). A private/custom installation is not a public directory listing. In ChatGPT, select **mixed authentication**: public tools work anonymously and private tools use OAuth. Claude uses the same remote connector and detected OAuth flow. Workspace policy can restrict custom connections. [ChatGPT guide](https://developers.openai.com/plugins/deploy/connect-chatgpt), [Claude guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
-The issuer, resource and product identity are unchanged in 1.2.0. Existing accounts and saved work need no migration. New actions require their additional scopes; reconnect and approve them when needed. The minimal initial OpenAI scope remains `account:read`. ChatGPT and Claude have independent grants; disconnecting one preserves the other and your account. [Connected assistants](https://www.oxbridge-tutors.com/settings/connections).
+The issuer, resource and product identity are unchanged in 1.3.0. Existing accounts and saved work need no migration. The visual release adds no tools or scopes: the existing 58 tools and six app-only confirmation callbacks are retained. Sixteen tool descriptors attach a UI resource; the six private confirmation callbacks update their existing review interface and attach no new resource. The minimal initial OpenAI scope remains `account:read`. Additional account actions still require their relevant permissions. ChatGPT and Claude have independent grants; disconnecting one preserves the other and your account. [Connected assistants](https://www.oxbridge-tutors.com/settings/connections).
 
 ## Capability boundaries
 
