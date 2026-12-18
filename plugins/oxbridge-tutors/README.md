@@ -2,9 +2,19 @@
 
 Find a tutor, keep a shortlist, manage your conversations and requests, or create and maintain your own tutor page. The hosted integration uses the same directory and account as [Oxbridge Tutors](https://www.oxbridge-tutors.com).
 
-[Voltaire Labs](https://voltairelabs.co.uk) operates Oxbridge Tutors and is the intended publisher. The product keeps its own name, logo, website and account experience. Directory status remains **draft**: this package does not claim review approval, verified business status or a public installation URL. Package 1.3.0 adds visual tutor browsing and private previews to the existing account-management release; a source build is not proof of production rollout or host verification.
+[Voltaire Labs](https://voltairelabs.co.uk) operates Oxbridge Tutors and is the intended publisher. The product keeps its own name, logo, website and account experience. Directory status remains **draft**: this package does not claim review approval, verified business status or a public installation URL. This is the 1.4.0 package. Each host controls availability of updated tools.
 
 Start at [Use ChatGPT or Claude](https://www.oxbridge-tutors.com/assistants). No browser extension, local server or API key is needed. Public browsing works without an Oxbridge account; personal account actions require a connection and the relevant permissions.
+
+## Arrange a first conversation
+
+Ask “Which of my saved tutors offer a 15-minute introduction next week?” Public calendars show UK times for the next four weeks. Pick a time, review the participants and confirm before anyone is contacted. Either person can manage the call. Open the private Oxbridge link to join. Paid lessons are arranged separately with the tutor.
+
+Parents and adult learners can offer a recommendation in their own words, choose attribution and withdraw it later. The tutor decides whether to display it.
+
+## Run your tutoring week
+
+Ask “Which enquiries need a reply?” or “Show my upcoming calls and my weekly availability.” With Pro, you can label enquiries, edit your hours, manage breaks, see page insights and review an included boost. Draft teaching samples and a video link privately, then review the public page, design or address. A website review works when the chat app cannot show the confirmation card. Membership and billing stay on Oxbridge.
 
 ## Find a tutor and stay in touch
 
@@ -66,7 +76,7 @@ https://www.oxbridge-tutors.com/mcp
 
 Use the role-specific [setup instructions](https://www.oxbridge-tutors.com/assistants). A private/custom installation is not a public directory listing. In ChatGPT, select **mixed authentication**: public tools work anonymously and private tools use OAuth. Claude uses the same remote connector and detected OAuth flow. Workspace policy can restrict custom connections. [ChatGPT guide](https://developers.openai.com/plugins/deploy/connect-chatgpt), [Claude guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
-The issuer, resource and product identity are unchanged in 1.3.0. Existing accounts and saved work need no migration. The visual release adds no tools or scopes: the existing 58 tools and six app-only confirmation callbacks are retained. Sixteen tool descriptors attach a UI resource; the six private confirmation callbacks update their existing review interface and attach no new resource. The minimal initial OpenAI scope remains `account:read`. Additional account actions still require their relevant permissions. ChatGPT and Claude have independent grants; disconnecting one preserves the other and your account. [Connected assistants](https://www.oxbridge-tutors.com/settings/connections).
+The issuer, resource and product identity are unchanged. Existing accounts and saved work need no migration. Version 1.4.0 has 75 tools including nine app-only confirmation callbacks. 27 tool descriptors attach a UI resource. The initial OpenAI scope remains `account:read`. Six additional scopes cover introduction access and changes, Pro information and settings, enquiry tracking and recommendations. Refresh the tools in your host and approve only the additional consent you need. ChatGPT and Claude have independent grants. [Connected assistants](https://www.oxbridge-tutors.com/settings/connections).
 
 ## Capability boundaries
 

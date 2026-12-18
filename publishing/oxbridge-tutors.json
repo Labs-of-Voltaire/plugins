@@ -2,48 +2,53 @@
   "schemaVersion": 1,
   "product": "oxbridge-tutors",
   "publisher": "Voltaire Labs",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "setupUrl": "https://www.oxbridge-tutors.com/assistants",
   "openai": {
     "status": "draft",
     "intendedOrganisation": "Voltaire Labs",
     "intendedProject": "Oxbridge Tutors",
-    "individualVerification": "approved",
-    "businessVerification": "not-completed",
-    "verifiedPublisherSelection": "pending",
     "projectSetup": "created",
     "previousDraft": {
       "version": "1.1.2",
       "status": "uploaded-not-submitted"
     },
-    "currentDraft": {
-      "version": "1.2.0",
-      "status": "uploaded-not-submitted"
-    },
     "domainVerification": "verified",
-    "mcpScan": "passed-no-findings",
-    "metadataScan": "passed-no-findings",
-    "skillScans": "passed",
-    "reviewerAccess": "delivered-privately",
     "publicInstallUrl": null,
     "remaining": [
-      "verified-publisher-selection",
-      "upload-1.3.0-package",
-      "current-1.3.0-scans",
-      "confirm-reviewer-access-for-1.3.0",
+      "upload-1.4.0-package",
+      "current-1.4.0-scans",
+      "confirm-reviewer-access-for-1.4.0",
       "walkthrough",
       "terms-and-policy-attestations",
-      "submission-and-review"
+      "submission-and-review",
+      "publication"
     ],
     "preparedPackage": {
-      "version": "1.3.0",
+      "version": "1.4.0",
       "status": "prepared-not-uploaded",
       "localValidation": "passed",
       "portalValidation": "not-performed"
     },
-    "scanVersion": "1.2.0",
-    "scanStatusNote": "Recorded checks apply to the uploaded 1.2.0 draft. The prepared 1.3.0 package has not been uploaded or freshly scanned.",
-    "reviewerAccessVersion": "1.2.0"
+    "scanStatusNote": "Recorded checks apply to the historical 1.2.0 draft. The prepared 1.4.0 package has not been uploaded or freshly scanned.",
+    "historicalDraft": {
+      "version": "1.2.0",
+      "status": "uploaded-not-submitted",
+      "individualVerification": "approved",
+      "businessVerification": "not-completed",
+      "verifiedPublisherSelection": "pending",
+      "reviewerAccessVersion": "1.2.0",
+      "mcpScan": "passed-no-findings",
+      "metadataScan": "passed-no-findings",
+      "skillScans": "passed",
+      "reviewerAccess": "delivered-privately",
+      "scanVersion": "1.2.0"
+    },
+    "previousApproval": {
+      "version": "1.3.2",
+      "status": "approved",
+      "date": "2026-12-17"
+    }
   },
   "claude": {
     "status": "not-submitted",

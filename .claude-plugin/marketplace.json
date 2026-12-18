@@ -8,7 +8,7 @@
     {
       "name": "oxbridge-tutors",
       "source": "./plugins/oxbridge-tutors",
-      "description": "Find tutors or prepare your private tutor page on Oxbridge Tutors."
+      "description": "Find tutors, message families, arrange introductions and manage your tutor page."
     }
   ]
 }

@@ -28,7 +28,7 @@ test('sync imports only the declared public export and preserves private applica
   await writeFile(join(f.source,'customers.csv'),'name,email\nSample,private@example.invalid\n');
   await mkdir(join(f.source,'private'));await writeFile(join(f.source,'private/reviewer.json'),'DO NOT EXPORT');
   const result=await syncProduct({slug:'oxbridge-tutors',source:f.source,root:f.root});
-  assert.equal(result.version,'1.3.0');assert.equal(result.files.length,10);
+  assert.equal(result.version,'1.4.0');assert.equal(result.files.length,10);
   assert.equal(result.publication,'not performed');
   for(const file of ['.env','customers.csv','private'])assert.ok(!(await readdir(f.product)).includes(file));
   const plugin=JSON.parse(await readFile(join(f.product,'plugin.json'),'utf8'));
@@ -37,13 +37,15 @@ test('sync imports only the declared public export and preserves private applica
   assert.ok(!(await readdir(f.root)).some(name=>name.startsWith('.sync-')));
 });
 
-test('prepared visual release is distinct from the historical uploaded portal draft and its scans',async()=>{
+test('prepared connected release is distinct from the historical uploaded portal draft and its scans',async()=>{
   const catalog=JSON.parse(await readFile(join(toolkitRoot,'catalog.json'),'utf8'));
   const product=catalog.products.find(product=>product.slug==='oxbridge-tutors');
   const state=JSON.parse(await readFile(join(toolkitRoot,'publishing/oxbridge-tutors.json'),'utf8'));
-  assert.equal(product.version,'1.3.0');assert.equal(state.version,product.version);
-  assert.deepEqual(state.openai.currentDraft,{version:'1.2.0',status:'uploaded-not-submitted'});
-  assert.equal(state.openai.scanVersion,state.openai.currentDraft.version);
+  assert.equal(product.version,'1.4.0');assert.equal(state.version,product.version);
+  assert.equal(state.openai.historicalDraft.version,'1.2.0');
+  assert.equal(state.openai.historicalDraft.status,'uploaded-not-submitted');
+  assert.equal(state.openai.historicalDraft.scanVersion,state.openai.historicalDraft.version);
+  assert.deepEqual(state.openai.previousApproval,{version:'1.3.2',status:'approved',date:'2026-12-17'});
   assert.equal(state.openai.preparedPackage.version,product.version);assert.equal(state.openai.preparedPackage.status,'prepared-not-uploaded');
   assert.equal(state.openai.preparedPackage.portalValidation,'not-performed');assert.match(state.openai.scanStatusNote,/has not been uploaded or freshly scanned/);
   assert.equal(state.openai.status,'draft');assert.equal(state.claude.status,'not-submitted');assert.equal(state.openai.publicInstallUrl,null);assert.equal(state.claude.publicInstallUrl,null);
