@@ -37,7 +37,7 @@ test('sync imports only the declared public export and preserves private applica
   assert.ok(!(await readdir(f.root)).some(name=>name.startsWith('.sync-')));
 });
 
-test('prepared connected release is distinct from the historical uploaded portal draft and its scans',async()=>{
+test('submitted release keeps its own scan results separate from previous approval and publication',async()=>{
   const catalog=JSON.parse(await readFile(join(toolkitRoot,'catalog.json'),'utf8'));
   const product=catalog.products.find(product=>product.slug==='oxbridge-tutors');
   const state=JSON.parse(await readFile(join(toolkitRoot,'publishing/oxbridge-tutors.json'),'utf8'));
@@ -46,9 +46,19 @@ test('prepared connected release is distinct from the historical uploaded portal
   assert.equal(state.openai.historicalDraft.status,'uploaded-not-submitted');
   assert.equal(state.openai.historicalDraft.scanVersion,state.openai.historicalDraft.version);
   assert.deepEqual(state.openai.previousApproval,{version:'1.3.2',status:'approved',date:'2026-12-17'});
-  assert.equal(state.openai.preparedPackage.version,product.version);assert.equal(state.openai.preparedPackage.status,'prepared-not-uploaded');
-  assert.equal(state.openai.preparedPackage.portalValidation,'not-performed');assert.match(state.openai.scanStatusNote,/has not been uploaded or freshly scanned/);
-  assert.equal(state.openai.status,'draft');assert.equal(state.claude.status,'not-submitted');assert.equal(state.openai.publicInstallUrl,null);assert.equal(state.claude.publicInstallUrl,null);
+  const submitted=state.openai.preparedPackage;
+  assert.equal(submitted.version,product.version);
+  assert.equal(submitted.status,'submitted');
+  assert.equal(submitted.submittedOn,'2026-12-18');
+  assert.match(submitted.sha256,/^[a-f0-9]{64}$/);
+  assert.equal(submitted.portalValidation,'non-blocking-finding');
+  assert.equal(submitted.toolsDiscovered,75);
+  assert.match(state.openai.scanStatusNote,/get_my_pro/);
+  assert.equal(state.openai.status,'in-review');
+  assert.deepEqual(state.openai.remaining,['review-decision','publication']);
+  assert.equal(state.claude.status,'not-submitted');
+  assert.equal(state.openai.publicInstallUrl,null);
+  assert.equal(state.claude.publicInstallUrl,null);
 });
 
 test('failed or unsafe imports leave the existing published product bytes untouched',async t=>{

@@ -11,6 +11,8 @@
             "client": {
               "mode": "cimd"
             },
+            "authorizationUrl": "https://www.oxbridge-tutors.com/oauth/auth",
+            "tokenUrl": "https://www.oxbridge-tutors.com/oauth/token",
             "authorizationServerBase": "https://www.oxbridge-tutors.com/oauth",
             "resource": "https://www.oxbridge-tutors.com/mcp",
             "baseScopes": [

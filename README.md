@@ -23,7 +23,7 @@ claude plugin install oxbridge-tutors@voltaire-labs-plugins
 codex plugin marketplace add Labs-of-Voltaire/plugins
 ```
 
-Client and workspace capabilities vary. Git installation and public directory distribution are separate. OpenAI approved version 1.3.2 on 17 December 2026. Version 1.4.0 is prepared for review. See the [publishing status](publishing/oxbridge-tutors.json).
+Client and workspace capabilities vary. Git installation and public directory distribution are separate. OpenAI approved version 1.3.2 on 17 December 2026. Version 1.4.0 entered review on 18 December 2026. Neither version is published in the directory. See the [publishing status](publishing/oxbridge-tutors.json).
 
 ## Release tooling
 

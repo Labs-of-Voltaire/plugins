@@ -21,7 +21,7 @@ async function fixture(t, { second = false } = {}) {
       onboardingSkill: './skills/start/SKILL.md', review: { test_cases: { positive: [{ description: 'Read public fixture.' }], negative: [{ description: 'Do not send anything.' }] } },
     } } };
     const mcp = { $schema: 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json', mcpServers: { [slug]: { type: 'streamable-http', url: origin + '/mcp' } } };
-    const openai = structuredClone(mcp); openai.mcpServers[slug].extensions = { 'com.openai': { auth: { type: 'mixed', client: { mode: 'cimd' }, authorizationServerBase: origin + '/oauth', resource: origin + '/mcp', baseScopes: ['account:read'] } } };
+    const openai = structuredClone(mcp); openai.mcpServers[slug].extensions = { 'com.openai': { auth: { type: 'mixed', client: { mode: 'cimd' }, authorizationUrl: origin + '/oauth/auth', tokenUrl: origin + '/oauth/token', authorizationServerBase: origin + '/oauth', resource: origin + '/mcp', baseScopes: ['account:read'] } } };
     await json(join(source, 'plugin.json'), plugin); await json(join(source, 'mcp.json'), mcp); await json(join(source, 'mcp.openai.json'), openai);
     for (const file of files.filter(file => !file.endsWith('.json'))) { await mkdir(dirname(join(source, file)), { recursive: true }); await writeFile(join(source, file), file.endsWith('.svg') ? '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h2"/></svg>' : file.endsWith('.png') ? Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]) : 'Public fixture text.'); }
     await json(join(source, '.claude-plugin/plugin.json'), { name: slug, displayName, version: product.version, description: 'Private fixture.', author: publisher, homepage: origin + '/assistants' });
@@ -95,12 +95,14 @@ test('credential checks inspect every member including asset metadata and source
 });
 
 test('cross-brand metadata, endpoints, incorrect auth and hidden schema errors never become an extension exception', async t => {
-  for (const attack of ['publisher', 'product', 'endpoint', 'scope', 'extra-property', 'extension', 'claude']) {
+  for (const attack of ['publisher', 'product', 'endpoint', 'authorization', 'token', 'scope', 'extra-property', 'extension', 'claude']) {
     const f = await fixture(t), path = join(f.source, attack === 'claude' ? '.mcp.json' : attack === 'publisher' || attack === 'product' ? 'plugin.json' : 'mcp.openai.json');
     const data = JSON.parse(await readFile(path));
     if (attack === 'publisher') data.author.name = 'Another publisher';
     if (attack === 'product') data.extensions['com.openai'].interface.displayName = 'Another brand';
     if (attack === 'endpoint') data.mcpServers[f.product.slug].url = publisher.url + '/mcp';
+    if (attack === 'authorization') delete data.mcpServers[f.product.slug].extensions['com.openai'].auth.authorizationUrl;
+    if (attack === 'token') data.mcpServers[f.product.slug].extensions['com.openai'].auth.tokenUrl = publisher.url + '/token';
     if (attack === 'scope') data.mcpServers[f.product.slug].extensions['com.openai'].auth.baseScopes.push('profile:write');
     if (attack === 'extra-property') data.mcpServers[f.product.slug].undocumented = true;
     if (attack === 'extension') data.mcpServers[f.product.slug].extensions['com.other'] = {};

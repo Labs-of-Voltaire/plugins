@@ -5,7 +5,7 @@
   "version": "1.4.0",
   "setupUrl": "https://www.oxbridge-tutors.com/assistants",
   "openai": {
-    "status": "draft",
+    "status": "in-review",
     "intendedOrganisation": "Voltaire Labs",
     "intendedProject": "Oxbridge Tutors",
     "projectSetup": "created",
@@ -16,21 +16,21 @@
     "domainVerification": "verified",
     "publicInstallUrl": null,
     "remaining": [
-      "upload-1.4.0-package",
-      "current-1.4.0-scans",
-      "confirm-reviewer-access-for-1.4.0",
-      "walkthrough",
-      "terms-and-policy-attestations",
-      "submission-and-review",
+      "review-decision",
       "publication"
     ],
     "preparedPackage": {
       "version": "1.4.0",
-      "status": "prepared-not-uploaded",
+      "status": "submitted",
+      "submittedOn": "2026-12-18",
+      "sha256": "cb894d714631a2424f57ecb0061d66c4796f49b186999287b4e96de2337a5a85",
       "localValidation": "passed",
-      "portalValidation": "not-performed"
+      "portalValidation": "non-blocking-finding",
+      "metadataScan": "passed-no-findings",
+      "skillScans": "passed",
+      "toolsDiscovered": 75
     },
-    "scanStatusNote": "Recorded checks apply to the historical 1.2.0 draft. The prepared 1.4.0 package has not been uploaded or freshly scanned.",
+    "scanStatusNote": "OpenAI accepted 1.4.0 for review. The MCP scan requested further review of get_my_pro. The submission describes its read-only scope. Publication is pending.",
     "historicalDraft": {
       "version": "1.2.0",
       "status": "uploaded-not-submitted",

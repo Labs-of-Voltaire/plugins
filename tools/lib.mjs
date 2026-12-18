@@ -148,8 +148,8 @@ function metadataChecks(plugin, mcp, product, publisher, variant, schemas) {
   if (variant === 'openai') {
     keys(server.extensions, ['com.openai'], 'MCP extensions'); keys(server.extensions['com.openai'], ['auth'], 'OpenAI server extension');
     const auth = server.extensions['com.openai'].auth;
-    keys(auth, ['type', 'client', 'authorizationServerBase', 'resource', 'baseScopes'], 'OpenAI authentication'); keys(auth.client, ['mode'], 'OpenAI client');
-    if (auth.type !== 'mixed' || auth.client.mode !== 'cimd' || auth.authorizationServerBase !== product.origin + product.oauthPath || auth.resource !== product.origin + product.mcpPath || JSON.stringify(auth.baseScopes) !== JSON.stringify(product.baseScopes)) fail('OpenAI mixed authentication must use canonical product OAuth/resource and minimal base scopes.');
+    keys(auth, ['type', 'client', 'authorizationUrl', 'tokenUrl', 'authorizationServerBase', 'resource', 'baseScopes'], 'OpenAI authentication'); keys(auth.client, ['mode'], 'OpenAI client');
+    if (auth.type !== 'mixed' || auth.client.mode !== 'cimd' || auth.authorizationServerBase !== product.origin + product.oauthPath || auth.authorizationUrl !== auth.authorizationServerBase + '/auth' || auth.tokenUrl !== auth.authorizationServerBase + '/token' || auth.resource !== product.origin + product.mcpPath || JSON.stringify(auth.baseScopes) !== JSON.stringify(product.baseScopes)) fail('OpenAI mixed authentication must use canonical product OAuth/resource and minimal base scopes.');
   } else if (server.extensions !== undefined) fail('The portable MCP manifest must not contain platform-specific authentication extensions.');
   const genericMcpValid = schemas.validators.mcp(mcp), genericErrors = structuredClone(schemas.validators.mcp.errors || []);
   let documentedExtensionOnly = false;
